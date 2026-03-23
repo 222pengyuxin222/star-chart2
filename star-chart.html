@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>指挥舱成员星图 🪐</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        /* 全屏星空背景 */
+        body { 
+            background: #050a19; 
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255,215,0,0.1) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(64,158,255,0.1) 0%, transparent 20%),
+                radial-gradient(circle at 40% 80%, rgba(140,140,140,0.1) 0%, transparent 20%);
+            color: #fff; 
+            font-family: 微软雅黑, sans-serif; 
+            overflow: hidden; /* 隐藏滚动条 */
+            height: 100vh; /* 全屏高度 */
+        }
+        /* 标题区域 */
+        .header {
+            text-align: center;
+            padding: 20px 0;
+            position: absolute;
+            top: 0;
+            width: 100%;
+            z-index: 10; /* 标题在星球上方 */
+        }
+        .title {
+            font-size: 24px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            color: #f8f9fa;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #b0b8c4;
+        }
+        /* 星球容器：全屏铺满，相对定位 */
+        .planet-container {
+            width: 100vw; /* 全屏宽度 */
+            height: 100vh; /* 全屏高度 */
+            position: relative;
+            padding: 80px 40px 40px; /* 给标题留空间 */
+        }
+        /* 星球基础样式：圆形、渐变背景、光晕、不重叠 */
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 500;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease; /* 悬浮动画 */
+            /* 防止文字溢出 */
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 2px;
+        }
+        /* 核心星球（3个任务）：金色渐变+强光晕 */
+        .planet-core {
+            width: 60px;
+            height: 60px;
+            /* 金色渐变背景 */
+            background: linear-gradient(135deg, #ffd700 0%, #ffb800 100%);
+            /* 外发光效果 */
+            box-shadow: 
+                0 0 0 8px rgba(255,215,0,0.1),
+                0 0 20px 10px rgba(255,215,0,0.2),
+                inset 0 2px 4px rgba(255,255,255,0.5);
+        }
+        /* 活跃星球（2个任务）：蓝色渐变+中等光晕 */
+        .planet-active {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #409eff 0%, #337ecc 100%);
+            box-shadow: 
+                0 0 0 6px rgba(64,158,255,0.1),
+                0 0 15px 8px rgba(64,158,255,0.15),
+                inset 0 2px 4px rgba(255,255,255,0.5);
+        }
+        /* 参与星球（1个任务）：灰色渐变+弱光晕 */
+        .planet-participate {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #8c8c8c 0%, #666666 100%);
+            box-shadow: 
+                0 0 0 4px rgba(140,140,140,0.1),
+                0 0 10px 5px rgba(140,140,140,0.1),
+                inset 0 2px 4px rgba(255,255,255,0.3);
+        }
+        /* 鼠标悬浮高亮 */
+        .planet:hover {
+            transform: scale(1.1); /* 放大10% */
+            box-shadow: 
+                var(--shadow-color) 0 0 0 10px,
+                var(--shadow-color) 0 0 25px 15px,
+                inset 0 2px 4px rgba(255,255,255,0.6);
+        }
+        /* 给不同星球定义悬浮阴影色 */
+        .planet-core { --shadow-color: rgba(255,215,0,0.2); }
+        .planet-active { --shadow-color: rgba(64,158,255,0.2); }
+        .planet-participate { --shadow-color: rgba(140,140,140,0.2); }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="title">指挥舱成员星图 🪐</div>
+        <div class="subtitle">星球越大=参与任务越多 | 颜色越亮=任务贡献越高</div>
+    </div>
+
+    <div class="planet-container">
+        <!-- 核心星球：均匀分布在页面中上部，无重叠 -->
+        <div class="planet planet-core" style="top: 25%; left: 20%;">李羽彤</div>
+        <div class="planet planet-core" style="top: 20%; left: 50%; transform: translateX(-50%);">彭玉馨</div>
+        <div class="planet planet-core" style="top: 25%; left: 80%;">张晟</div>
+
+        <!-- 活跃星球：分布在页面中部，避开核心星球 -->
+        <div class="planet planet-active" style="top: 50%; left: 15%;">张烯怡</div>
+        <div class="planet planet-active" style="top: 45%; left: 40%;">姚绍朋</div>
+        <div class="planet planet-active" style="top: 45%; left: 60%;">林轩宇</div>
+
+        <!-- 参与星球：分布在页面下部，铺满剩余空间 -->
+        <div class="planet planet-participate" style="top: 70%; left: 25%;">田小强</div>
+        <div class="planet planet-participate" style="top: 75%; left: 45%;">朱家华</div>
+        <div class="planet planet-participate" style="top: 70%; left: 65%;">路帅</div>
+        <div class="planet planet-participate" style="top: 75%; left: 85%;">陈霞</div>
+    </div>
+
+    <!-- 星球缓慢浮动动画：随机方向轻微移动，更自然 -->
+    <script>
+        const planets = document.querySelectorAll('.planet');
+        planets.forEach(planet => {
+            // 初始位置
+            let baseTop = parseInt(planet.style.top);
+            let baseLeft = parseInt(planet.style.left);
+            // 随机浮动速度
+            const speed = Math.random() * 0.5 + 0.3;
+
+            setInterval(() => {
+                // 计算新位置：在基础位置±10px范围内浮动
+                const newTop = baseTop + Math.sin(Date.now() * speed / 1000) * 10;
+                const newLeft = baseLeft + Math.cos(Date.now() * speed / 1000) * 10;
+                // 应用新位置
+                planet.style.top = `${newTop}%`;
+                planet.style.left = `${newLeft}%`;
+            }, 50);
+        });
+    </script>
+</body>
+</html>
